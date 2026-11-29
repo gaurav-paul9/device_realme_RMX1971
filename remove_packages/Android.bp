@@ -20,6 +20,7 @@ cc_prebuilt_binary {
         "talkback",
         "SwitchAccessPrebuilt_1.15.0.629986523",
     ],
+    check_elf_files: false,
     strip: {
         none: true,
     },
