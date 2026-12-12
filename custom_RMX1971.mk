@@ -20,3 +20,11 @@ PRODUCT_NAME := custom_RMX1971
 PRODUCT_MODEL := RMX1971
 
 PRODUCT_GMS_CLIENTID_BASE := android-oppo
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildDesc="RMX1971-user 11 RKQ1.201217.002 1623376276806 release-keys" \
+    BuildFingerprint=realme/RMX1971/RMX1971:11/RKQ1.201217.002/1623376276806:user/release-keys \
+    DeviceName=RMX1971 \
+    DeviceProduct=RMX1971 \
+    SystemDevice=RMX1971 \
+    SystemName=RMX1971
