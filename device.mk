@@ -444,3 +444,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     RemovePackages
 
+# Basic Call Recorder
+$(call inherit-product, vendor/bcr/bcr.mk)
+
