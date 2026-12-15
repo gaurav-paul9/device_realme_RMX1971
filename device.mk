@@ -176,7 +176,8 @@ $(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_RMX1971)
 
 # Input
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl
+    $(LOCAL_PATH)/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl \
+    $(LOCAL_PATH)/keylayout/uinput-fpc.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/uinput-fpc.kl
 
 # Lights
 PRODUCT_PACKAGES += \
@@ -446,4 +447,7 @@ PRODUCT_PACKAGES += \
 
 # Basic Call Recorder
 $(call inherit-product, vendor/bcr/bcr.mk)
+
+# Fingerprint Gesture Controller
+$(call inherit-product, packages/apps/FpGestureController/fpgesture.mk)
 

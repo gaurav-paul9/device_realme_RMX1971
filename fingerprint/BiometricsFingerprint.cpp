@@ -111,7 +111,15 @@ private:
 Return<uint64_t> BiometricsFingerprint::setNotify(
         const sp<IBiometricsFingerprintClientCallback>& clientCallback) {
     mOplusClientCallback = new OplusClientCallback(clientCallback);
-    return mOplusBiometricsFingerprint->setNotify(mOplusClientCallback);
+    uint64_t deviceId = mOplusBiometricsFingerprint->setNotify(mOplusClientCallback);
+    if (deviceId != 0) {
+        // Enable Oplus FPC keymode/navigation loop (emits scancode 212 on uinput-fpc
+        // when idle; vendor HAL automatically pauses during authentication).
+        hidl_vec<int8_t> cmdData(1);
+        cmdData[0] = 1;
+        mOplusBiometricsFingerprint->sendFingerprintCmd(1001, cmdData);
+    }
+    return deviceId;
 }
 
 Return<RequestStatus> BiometricsFingerprint::OplusToAOSPRequestStatus(vendor::oplus::hardware::biometrics::fingerprint::V2_1::RequestStatus req) {
