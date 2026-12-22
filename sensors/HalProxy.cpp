@@ -28,6 +28,7 @@
 #include <fstream>
 #include <functional>
 #include <thread>
+#include <mutex>
 
 namespace android {
 namespace hardware {

@@ -32,7 +32,6 @@ BOARD_BOOT_HEADER_VERSION := 1
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0xA90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 msm_rtb.filter=0x237 ehci-hcd.park=3 lpm_levels.sleep_disabled=1 service_locator.enable=1 androidboot.configfs=true androidboot.usbcontroller=a600000.dwc3 swiotlb=1 loop.max_part=7 kpti=off
 BOARD_KERNEL_CMDLINE += printk.devkmsg=on androidboot.init_fatal_reboot_target=recovery
-BOARD_KERNEL_CMDLINE += cgroup_disable=pressure
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
@@ -42,7 +41,10 @@ TARGET_KERNEL_CONFIG := sdm670-perf_defconfig
 TARGET_KERNEL_CLANG_VERSION := proton
 TARGET_KERNEL_CLANG_PATH := $(shell pwd)/prebuilts/clang/host/linux-x86/clang-proton
 TARGET_KERNEL_LLVM_BINUTILS := true
-TARGET_KERNEL_ADDITIONAL_FLAGS += LLVM=1 LLVM_IAS=1 HOSTCFLAGS="-fuse-ld=lld -Wno-unused-command-line-argument"
+TARGET_KERNEL_LIBC_SYSROOT_USE := host
+TARGET_KERNEL_ADDITIONAL_FLAGS += LLVM=1 LLVM_IAS=1 \
+    HOSTCFLAGS="-I$(shell pwd)/prebuilts/kernel-build-tools/linux-x86/include -fuse-ld=lld -Wno-unused-command-line-argument" \
+    HOSTLDFLAGS="-Wl,-rpath,$(shell pwd)/prebuilts/kernel-build-tools/linux-x86/lib64 -L$(shell pwd)/prebuilts/kernel-build-tools/linux-x86/lib64 -fuse-ld=lld"
 
 # Platform
 TARGET_BOARD_PLATFORM := sdm710
