@@ -1,2 +1,2 @@
-allow cnd diag_device:chr_file rw_file_perms;
-get_prop(cnd, wifi_hal_prop)
+allow vendor_cnd vendor_diag_device:chr_file rw_file_perms;
+get_prop(vendor_cnd, wifi_hal_prop)

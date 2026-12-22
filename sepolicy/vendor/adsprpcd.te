@@ -1,8 +1,8 @@
-allow adsprpcd sensors_persist_file:file create_file_perms;
+allow vendor_adsprpcd vendor_persist_sensors_file:file create_file_perms;
 
-r_dir_file(adsprpcd, proc_oppoversion);
+r_dir_file(vendor_adsprpcd, proc_oppoversion);
 
-allow adsprpcd persist_file:lnk_file read;
-allow adsprpcd sysfs_oppo_display:dir search;
-allow adsprpcd sysfs_oppo_display:file { getattr open read };
-allow adsprpcd sysfs:file { getattr open read };
+allow vendor_adsprpcd vendor_persist_file:lnk_file read;
+allow vendor_adsprpcd sysfs_oppo_display:dir search;
+allow vendor_adsprpcd sysfs_oppo_display:file { getattr open read };
+allow vendor_adsprpcd sysfs:file { getattr open read };

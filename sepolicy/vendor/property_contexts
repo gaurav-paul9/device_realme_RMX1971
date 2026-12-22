@@ -1,6 +1,4 @@
 # Wlan
-vendor.wlan.  u:object_r:vendor_wifi_prop:s0
-wifi.active.interface              u:object_r:wifi_hal_prop:s0
 
 # Oppo Audio props
 persist.oppo.mm.pcmdump                 u:object_r:vendor_audio_prop:s0
@@ -42,7 +40,6 @@ gsm.operator.numeric              u:object_r:radio_prop:s0
 persist.ipe.debug                  u:object_r:oppo_debug_prop:s0
 persist.sys.oppo                  u:object_r:oppo_debug_prop:s0
 persist.sys.assert.                  u:object_r:oppo_debug_prop:s0
-ro.build.flavor                  u:object_r:oppo_debug_prop:s0
 ro.oppo.                  u:object_r:oppo_debug_prop:s0
 persist.sys.log.                 u:object_r:oppo_debug_prop:s0
 sys.oppo_ftm_mode                  u:object_r:oppo_debug_prop:s0

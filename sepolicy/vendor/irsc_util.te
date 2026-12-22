@@ -1,1 +1,1 @@
-allow irsc_util self:capability sys_admin;
+allow vendor_irsc_util self:capability sys_admin;

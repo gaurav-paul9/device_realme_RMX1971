@@ -1,4 +1,4 @@
-get_prop(sensors, sensors_prop)
-allow sensors diag_device:chr_file rw_file_perms;
-allow sensors sensors_persist_file:fifo_file { read open getattr };
-allow sensors sensors_vendor_data_file:fifo_file { read write open getattr };
+get_prop(vendor_sensors, vendor_sensors_prop)
+allow vendor_sensors vendor_diag_device:chr_file rw_file_perms;
+allow vendor_sensors vendor_persist_sensors_file:fifo_file { read open getattr };
+allow vendor_sensors vendor_sensors_vendor_data_file:fifo_file { read write open getattr };

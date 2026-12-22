@@ -1,5 +1,5 @@
-allow netmgrd diag_device:chr_file rw_file_perms;
-allow netmgrd self:capability sys_admin;
-allow netmgrd property_socket:sock_file write;
-allow netmgrd init:unix_stream_socket connectto;
-set_prop(netmgrd, oppo_debug_prop)
+allow vendor_netmgrd vendor_diag_device:chr_file rw_file_perms;
+allow vendor_netmgrd self:capability sys_admin;
+allow vendor_netmgrd property_socket:sock_file write;
+allow vendor_netmgrd init:unix_stream_socket connectto;
+set_prop(vendor_netmgrd, oppo_debug_prop)
