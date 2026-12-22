@@ -1,7 +1,9 @@
-allow radio { vendor_hal_datafactory_hwservice vendor_hal_iwlan_hwservice vendor_hal_imsrcsd_hwservice }:hwservice_manager find;
+hal_client_domain(radio, vendor_hal_datafactory_qti)
+hal_client_domain(radio, vendor_hal_iwlanservice_qti)
+hal_client_domain(radio, vendor_hal_cacertservice_qti)
+allow radio vendor_hal_imsrcsd_hwservice:hwservice_manager find;
 allow radio { cameraserver_service mediaextractor_service mediaserver_service mediametrics_service drmserver_service audioserver_service }:service_manager find;
 
 binder_call(radio, vendor_cnd)
 binder_call(radio, vendor_hal_rcsservice)
-allow radio vendor_hal_cacert_hwservice:hwservice_manager find;
 allow radio vendor_ims_prop:file { read open getattr };
