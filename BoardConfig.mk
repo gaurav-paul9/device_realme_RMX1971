@@ -43,6 +43,8 @@ TARGET_KERNEL_CLANG_PATH := $(shell pwd)/prebuilts/clang/host/linux-x86/clang-pr
 TARGET_KERNEL_LLVM_BINUTILS := true
 TARGET_KERNEL_LIBC_SYSROOT_USE := host
 TARGET_KERNEL_ADDITIONAL_FLAGS += LLVM=1 LLVM_IAS=1 \
+    CROSS_COMPILE=aarch64-linux-gnu- \
+    CROSS_COMPILE_ARM32=arm-linux-gnueabi- \
     HOSTCFLAGS="-I$(shell pwd)/prebuilts/kernel-build-tools/linux-x86/include -fuse-ld=lld -Wno-unused-command-line-argument" \
     HOSTLDFLAGS="-Wl,-rpath,$(shell pwd)/prebuilts/kernel-build-tools/linux-x86/lib64 -L$(shell pwd)/prebuilts/kernel-build-tools/linux-x86/lib64 -fuse-ld=lld"
 
